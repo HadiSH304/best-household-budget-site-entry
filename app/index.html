@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DompetKeluarga — Anggaran Rumah Tangga</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">Dompet<span>Keluarga</span></a>
+  <nav class="mainnav" aria-label="Navigasi utama">
+    <a href="#/" data-nav="dashboard">Dasbor</a>
+    <a href="#/transaksi" data-nav="transaksi">Transaksi</a>
+    <a href="#/anggaran" data-nav="anggaran">Anggaran</a>
+    <a href="#/tagihan" data-nav="tagihan">Tagihan</a>
+    <a href="#/tujuan" data-nav="tujuan">Tujuan</a>
+    <a href="#/laporan" data-nav="laporan">Laporan</a>
+  </nav>
+  <button id="addQuick" class="btn btn-primary" type="button">+ Transaksi</button>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="sitefoot">
+  <p>DompetKeluarga — anggaran rumah tangga Keluarga Hartono, November 2026.
+  Data contoh yang bisa diedit, ditambah, atau dihapus; semua angka dihitung langsung dari data di halaman ini.</p>
+  <p><button id="resetSample" class="linklike" type="button">Kembalikan data contoh</button> ·
+  <button id="clearAll" class="linklike" type="button">Hapus semua data</button></p>
+</footer>
+<dialog id="txDialog">
+  <form id="txForm" method="dialog">
+    <h2 id="txDialogTitle">Tambah transaksi</h2>
+    <label>Jenis
+      <select id="fType" name="type">
+        <option value="expense">Pengeluaran</option>
+        <option value="income">Pemasukan</option>
+      </select>
+    </label>
+    <label>Jumlah (Rp)
+      <input id="fAmount" name="amount" type="number" min="1" step="1" required placeholder="cth. 250000">
+    </label>
+    <label>Kategori
+      <select id="fCategory" name="category"></select>
+    </label>
+    <label>Tanggal
+      <input id="fDate" name="date" type="date" required>
+    </label>
+    <label>Catatan
+      <input id="fNote" name="note" type="text" maxlength="80" placeholder="cth. Belanja mingguan di pasar">
+    </label>
+    <p class="formerr" id="txFormErr" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="txCancel">Batal</button>
+      <button type="submit" class="btn btn-primary">Simpan</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="goalDialog">
+  <form id="goalForm" method="dialog">
+    <h2>Tambah dana ke tujuan</h2>
+    <p id="goalDialogText"></p>
+    <label>Jumlah (Rp)
+      <input id="gAmount" name="amount" type="number" min="1" step="1" required placeholder="cth. 500000">
+    </label>
+    <p class="formerr" id="goalFormErr" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="goalCancel">Batal</button>
+      <button type="submit" class="btn btn-primary">Simpan</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
